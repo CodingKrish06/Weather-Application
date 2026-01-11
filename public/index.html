@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Weather Analytics & Forecasting</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Weather Data...</p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="dashboard-container" style="display: none;">
+        <!-- Header Section -->
+        <header class="header-section">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="header-title">
+                        <svg class="header-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                        </svg>
+                        <h1>District Weather Analytics</h1>
+                    </div>
+                    <p class="header-subtitle">Real-time weather monitoring and forecasting dashboard</p>
+                    <p class="last-update">Last updated: <span id="lastUpdateTime"></span></p>
+                </div>
+                <button id="refreshBtn" class="refresh-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    Refresh Data
+                </button>
+            </div>
+        </header>
+
+        <!-- Analytics Overview Cards -->
+        <section class="analytics-section">
+            <div class="analytics-grid">
+                <div class="analytics-card card-hot">
+                    <div class="analytics-header">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                        </svg>
+                        <span class="analytics-value" id="hottestTemp">--°C</span>
+                    </div>
+                    <p class="analytics-label">Hottest District</p>
+                    <p class="analytics-name" id="hottestName">--</p>
+                </div>
+
+                <div class="analytics-card card-cold">
+                    <div class="analytics-header">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                        </svg>
+                        <span class="analytics-value" id="coldestTemp">--°C</span>
+                    </div>
+                    <p class="analytics-label">Coldest District</p>
+                    <p class="analytics-name" id="coldestName">--</p>
+                </div>
+
+                <div class="analytics-card card-humid">
+                    <div class="analytics-header">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                        <span class="analytics-value" id="humidValue">--%</span>
+                    </div>
+                    <p class="analytics-label">Most Humid</p>
+                    <p class="analytics-name" id="humidName">--</p>
+                </div>
+
+                <div class="analytics-card card-windy">
+                    <div class="analytics-header">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                        </svg>
+                        <span class="analytics-value" id="windyValue">--</span>
+                    </div>
+                    <p class="analytics-label">Windiest (km/h)</p>
+                    <p class="analytics-name" id="windyName">--</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h2 class="chart-title">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        Temperature Comparison
+                    </h2>
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h2 class="chart-title">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="20" x2="12" y2="10"></line>
+                            <line x1="18" y1="20" x2="18" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="16"></line>
+                        </svg>
+                        Humidity & Wind Speed
+                    </h2>
+                    <canvas id="humidityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="filter-header">
+                <h2 class="filter-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                    </svg>
+                    Filter & Sort Districts
+                </h2>
+                <div class="filter-info">
+                    <span id="filterCount">Showing 0 of 0 districts</span>
+                    <button id="clearFiltersBtn" class="clear-filters-btn" style="display: none;">Clear Filters</button>
+                </div>
+            </div>
+
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label>Search Location</label>
+                    <input type="text" id="searchInput" placeholder="District or state...">
+                </div>
+
+                <div class="filter-group">
+                    <label>Filter by State</label>
+                    <select id="stateFilter">
+                        <option value="all">All States</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Temperature Range</label>
+                    <select id="tempFilter">
+                        <option value="all">All Temperatures</option>
+                        <option value="hot">Hot (&gt; 30°C)</option>
+                        <option value="moderate">Moderate (20-30°C)</option>
+                        <option value="cold">Cold (&lt; 20°C)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Humidity Level</label>
+                    <select id="humidityFilter">
+                        <option value="all">All Humidity</option>
+                        <option value="high">High (&gt; 70%)</option>
+                        <option value="moderate">Moderate (40-70%)</option>
+                        <option value="low">Low (&lt; 40%)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Sort By</label>
+                    <select id="sortBy">
+                        <option value="name">Name (A-Z)</option>
+                        <option value="temp-high">Temperature (High to Low)</option>
+                        <option value="temp-low">Temperature (Low to High)</option>
+                        <option value="humidity-high">Humidity (High to Low)</option>
+                        <option value="humidity-low">Humidity (Low to High)</option>
+                        <option value="wind-high">Wind Speed (High to Low)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- District Cards Section -->
+        <section class="districts-section">
+            <h2 class="districts-title">District-wise Details <span id="districtCount"></span></h2>
+            <div id="districtCards" class="districts-grid"></div>
+            <div id="noResults" class="no-results" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                </svg>
+                <p class="no-results-title">No districts match your filters</p>
+                <p class="no-results-text">Try adjusting your search or filter criteria</p>
+                <button class="no-results-btn" onclick="clearAllFilters()">Clear All Filters</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Real-time weather data powered by OpenWeatherMap API | Updates every 10 minutes</p>
+            <p class="footer-copyright">District Weather Analytics & Forecasting Platform © 2026</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
